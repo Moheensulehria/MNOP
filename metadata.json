@@ -1,0 +1,6 @@
+{
+  "name": "Meridian Operations Console",
+  "description": "Authorized account registry, manual verification tracker, US location-targeted advertisement manager, and role-based audit workspace.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
