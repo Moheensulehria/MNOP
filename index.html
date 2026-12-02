@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meridian Operations Console</title>
+    <meta
+      name="description"
+      content="Liquid Glass operations console for daily projects, authorized accounts, universal email workflows, and US location-targeted listings."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div>
+          <div class="sidebar-brand">Meridian Ops</div>
+          <nav class="sidebar-nav" aria-label="Workspace sections">
+            <button type="button" class="nav-btn is-active" data-tab="accounts">Accounts &amp; Projects</button>
+            <button type="button" class="nav-btn" data-tab="ads">Listings &amp; Ads</button>
+            <button type="button" class="nav-btn" data-tab="emails">Email &amp; Verification</button>
+            <button type="button" class="nav-btn" data-tab="backup">Backup &amp; CSV</button>
+          </nav>
+        </div>
+        <div class="sidebar-footer">
+          <div><strong>Meridian Workspace</strong></div>
+          <div class="muted">Liquid Glass Static Edition</div>
+        </div>
+      </aside>
+
+      <div class="main-area">
+        <header class="topbar">
+          <div class="breadcrumb">
+            <span class="breadcrumb-root">Operations</span>
+            <span class="breadcrumb-sep">/</span>
+            <h1 id="page-title" class="breadcrumb-current">Accounts &amp; Projects</h1>
+          </div>
+          <div class="toolbar-row">
+            <button type="button" id="btn-export-json" class="btn btn-secondary">Export Backup JSON</button>
+          </div>
+        </header>
+
+        <main class="content">
+          <div class="kpi-grid">
+            <div class="panel kpi-card">
+              <div class="kpi-label">Managed Accounts</div>
+              <div id="kpi-accounts" class="kpi-value tabular">0</div>
+              <div class="kpi-meta">Daily projects &amp; portals</div>
+            </div>
+            <div class="panel kpi-card">
+              <div class="kpi-label">Verified Ready</div>
+              <div id="kpi-verified" class="kpi-value tabular status-ok">0</div>
+              <div class="kpi-meta">Email &amp; identity confirmed</div>
+            </div>
+            <div class="panel kpi-card">
+              <div class="kpi-label">Listings &amp; Ads</div>
+              <div id="kpi-ads" class="kpi-value tabular">0</div>
+              <div class="kpi-meta">US state &amp; city targeted</div>
+            </div>
+            <div class="panel kpi-card">
+              <div class="kpi-label">Email Dispatches</div>
+              <div id="kpi-emails" class="kpi-value tabular">0</div>
+              <div class="kpi-meta">Any valid email address</div>
+            </div>
+          </div>
+
+          <!-- Section 1: Accounts -->
+          <section id="tab-accounts" class="section-stack">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Add Account or Daily Project Record</h2>
+              </div>
+              <div class="panel-body">
+                <form id="account-form" class="form-grid">
+                  <div class="field">
+                    <label for="acc-platform">Platform / Project Type</label>
+                    <select id="acc-platform" class="select">
+                      <option value="Daily Project">Daily Project</option>
+                      <option value="MegaPersonals">MegaPersonals</option>
+                      <option value="Client Outreach">Client Outreach</option>
+                      <option value="Marketplace">Marketplace</option>
+                      <option value="Social Media">Social Media</option>
+                      <option value="Custom">Custom</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="acc-project">Project Name</label>
+                    <input id="acc-project" class="input" type="text" placeholder="Daily Client Operations" required />
+                  </div>
+                  <div class="field">
+                    <label for="acc-username">Username / Handle</label>
+                    <input id="acc-username" class="input" type="text" placeholder="operator_handle" required />
+                  </div>
+                  <div class="field">
+                    <label for="acc-email">Any Working Email Address</label>
+                    <input id="acc-email" class="input" type="email" placeholder="name@gmail.com" required />
+                  </div>
+                  <div class="field">
+                    <label for="acc-state">Target US State</label>
+                    <select id="acc-state" class="select"></select>
+                  </div>
+                  <div class="field">
+                    <label for="acc-city">Target City</label>
+                    <select id="acc-city" class="select"></select>
+                  </div>
+                  <div class="field full">
+                    <div class="toolbar-row">
+                      <button type="submit" class="btn btn-primary">Save Account Record</button>
+                      <span id="acc-feedback" class="muted"></span>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Account Registry</h2>
+                <div class="toolbar-row">
+                  <select id="acc-platform-filter" class="select" style="width: auto; min-width: 150px">
+                    <option value="all">All Platforms</option>
+                    <option value="Daily Project">Daily Project</option>
+                    <option value="MegaPersonals">MegaPersonals</option>
+                    <option value="Client Outreach">Client Outreach</option>
+                    <option value="Marketplace">Marketplace</option>
+                    <option value="Social Media">Social Media</option>
+                  </select>
+                  <input id="acc-search" class="input" style="max-width: 240px" type="search" placeholder="Search email, user, or city..." />
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Account &amp; Email</th>
+                      <th>Platform / Project</th>
+                      <th>US Location</th>
+                      <th>Verification</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="accounts-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 2: Ads & Listings -->
+          <section id="tab-ads" class="section-stack hidden">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Create Advertisement or Daily Project Listing</h2>
+              </div>
+              <div class="panel-body">
+                <form id="ad-form" class="form-grid">
+                  <div class="field">
+                    <label for="ad-account">Linked Account</label>
+                    <select id="ad-account" class="select" required></select>
+                  </div>
+                  <div class="field">
+                    <label for="ad-category">Category</label>
+                    <select id="ad-category" class="select">
+                      <option value="Daily Project Update">Daily Project Update</option>
+                      <option value="Services & Consulting">Services &amp; Consulting</option>
+                      <option value="Women Seeking Men">Women Seeking Men</option>
+                      <option value="Men Seeking Women">Men Seeking Women</option>
+                      <option value="Marketplace & Goods">Marketplace &amp; Goods</option>
+                      <option value="Real Estate & Housing">Real Estate &amp; Housing</option>
+                      <option value="Events & Community">Events &amp; Community</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="ad-state">Target US State</label>
+                    <select id="ad-state" class="select"></select>
+                  </div>
+                  <div class="field">
+                    <label for="ad-city">Target US City</label>
+                    <select id="ad-city" class="select"></select>
+                  </div>
+                  <div class="field full">
+                    <label for="ad-title">Headline</label>
+                    <input id="ad-title" class="input" type="text" placeholder="Clear, truthful title" required />
+                  </div>
+                  <div class="field full">
+                    <label for="ad-body">Listing Copy</label>
+                    <textarea id="ad-body" class="textarea" placeholder="Write compliant details..." required></textarea>
+                  </div>
+                  <div class="field full">
+                    <button type="submit" class="btn btn-primary">Save Listing Draft</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Saved Listings &amp; Approval Status</h2>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Title &amp; Copy</th>
+                      <th>Category</th>
+                      <th>Location</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ads-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 3: Email & Verification -->
+          <section id="tab-emails" class="section-stack hidden">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Universal Email Composer &amp; Verification</h2>
+              </div>
+              <div class="panel-body">
+                <form id="email-form" class="form-grid">
+                  <div class="field">
+                    <label for="em-to">Recipient Email (any email works)</label>
+                    <input id="em-to" class="input" type="email" placeholder="recipient@gmail.com" required />
+                  </div>
+                  <div class="field">
+                    <label for="em-purpose">Purpose</label>
+                    <select id="em-purpose" class="select">
+                      <option value="daily_project">Daily Project Update</option>
+                      <option value="verification">Account Verification</option>
+                      <option value="client_update">Client Follow-Up</option>
+                    </select>
+                  </div>
+                  <div class="field full">
+                    <label for="em-subject">Subject</label>
+                    <input id="em-subject" class="input" type="text" placeholder="Project status & next steps" required />
+                  </div>
+                  <div class="field full">
+                    <label for="em-body">Message Body</label>
+                    <textarea id="em-body" class="textarea" placeholder="Write message to send via your email client..." required></textarea>
+                  </div>
+                  <div class="field full">
+                    <div class="toolbar-row">
+                      <button type="submit" class="btn btn-primary">Log &amp; Open in Mail App</button>
+                      <span id="em-feedback" class="muted"></span>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Email Communication Log</h2>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Recipient</th>
+                      <th>Purpose</th>
+                      <th>Subject</th>
+                      <th>Created</th>
+                    </tr>
+                  </thead>
+                  <tbody id="emails-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 4: Backup & CSV -->
+          <section id="tab-backup" class="section-stack hidden">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Portable Backup &amp; CSV Export</h2>
+              </div>
+              <div class="panel-body section-stack">
+                <p class="notice">
+                  Export your workspace accounts to CSV for spreadsheets, or save and restore full JSON backups anytime.
+                </p>
+                <div class="toolbar-row">
+                  <button type="button" id="btn-download-csv" class="btn btn-primary">Download Accounts CSV</button>
+                  <label class="btn btn-secondary">
+                    Import JSON Backup
+                    <input id="import-json-input" type="file" accept="application/json" class="hidden" />
+                  </label>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const US_LOCATIONS = {
+          AL: { name: 'Alabama', cities: ['Birmingham', 'Huntsville', 'Mobile', 'Montgomery'] },
+          AZ: { name: 'Arizona', cities: ['Phoenix', 'Scottsdale', 'Tucson', 'Mesa'] },
+          CA: { name: 'California', cities: ['Los Angeles', 'San Francisco', 'San Diego', 'Sacramento', 'San Jose'] },
+          CO: { name: 'Colorado', cities: ['Denver', 'Colorado Springs', 'Boulder', 'Aurora'] },
+          FL: { name: 'Florida', cities: ['Miami', 'Orlando', 'Tampa', 'Jacksonville', 'Fort Lauderdale'] },
+          GA: { name: 'Georgia', cities: ['Atlanta', 'Savannah', 'Augusta', 'Columbus'] },
+          IL: { name: 'Illinois', cities: ['Chicago', 'Aurora', 'Naperville', 'Peoria'] },
+          MA: { name: 'Massachusetts', cities: ['Boston', 'Cambridge', 'Worcester'] },
+          MI: { name: 'Michigan', cities: ['Detroit', 'Grand Rapids', 'Ann Arbor'] },
+          NC: { name: 'North Carolina', cities: ['Charlotte', 'Raleigh', 'Durham'] },
+          NJ: { name: 'New Jersey', cities: ['Newark', 'Jersey City', 'Atlantic City'] },
+          NV: { name: 'Nevada', cities: ['Las Vegas', 'Reno', 'Henderson'] },
+          NY: { name: 'New York', cities: ['New York City', 'Buffalo', 'Rochester', 'Albany'] },
+          OH: { name: 'Ohio', cities: ['Columbus', 'Cleveland', 'Cincinnati'] },
+          PA: { name: 'Pennsylvania', cities: ['Philadelphia', 'Pittsburgh', 'Harrisburg'] },
+          TN: { name: 'Tennessee', cities: ['Nashville', 'Memphis', 'Knoxville'] },
+          TX: { name: 'Texas', cities: ['Austin', 'Dallas', 'Houston', 'San Antonio', 'Fort Worth'] },
+          VA: { name: 'Virginia', cities: ['Richmond', 'Arlington', 'Virginia Beach'] },
+          WA: { name: 'Washington', cities: ['Seattle', 'Bellevue', 'Tacoma', 'Spokane'] },
+        };
+
+        const state = {
+          accounts: [
+            {
+              id: 'acct_1',
+              platform: 'Daily Project',
+              projectName: 'Client Operations',
+              username: 'alex_ops_ny',
+              email: 'alex.ops@example.org',
+              stateCode: 'NY',
+              city: 'New York City',
+              verified: true,
+              status: 'active',
+            },
+            {
+              id: 'acct_2',
+              platform: 'MegaPersonals',
+              projectName: 'Northeast Listings',
+              username: 'claire_nyc_ops',
+              email: 'claire.nyc@example.org',
+              stateCode: 'NY',
+              city: 'New York City',
+              verified: true,
+              status: 'active',
+            },
+          ],
+          ads: [
+            {
+              id: 'ad_1',
+              accountId: 'acct_1',
+              category: 'Daily Project Update',
+              stateCode: 'TX',
+              city: 'Austin',
+              title: 'Austin Client Onboarding & Coordination',
+              body: 'Weekly operational schedule and project milestones for Austin partners.',
+              status: 'approved',
+            },
+          ],
+          emails: [],
+        };
+
+        function populateStates(stateSel, citySel) {
+          stateSel.innerHTML = '';
+          Object.entries(US_LOCATIONS).forEach(([code, info]) => {
+            const opt = document.createElement('option');
+            opt.value = code;
+            opt.textContent = info.name + ' (' + code + ')';
+            stateSel.appendChild(opt);
+          });
+          function syncCities() {
+            const info = US_LOCATIONS[stateSel.value];
+            citySel.innerHTML = '';
+            (info ? info.cities : []).forEach((c) => {
+              const opt = document.createElement('option');
+              opt.value = c;
+              opt.textContent = c;
+              citySel.appendChild(opt);
+            });
+          }
+          stateSel.addEventListener('change', syncCities);
+          syncCities();
+        }
+
+        function escapeText(str) {
+          const d = document.createElement('div');
+          d.textContent = str == null ? '' : String(str);
+          return d.innerHTML;
+        }
+
+        function renderAll() {
+          document.getElementById('kpi-accounts').textContent = String(state.accounts.length);
+          document.getElementById('kpi-verified').textContent = String(
+            state.accounts.filter((a) => a.verified).length,
+          );
+          document.getElementById('kpi-ads').textContent = String(state.ads.length);
+          document.getElementById('kpi-emails').textContent = String(state.emails.length);
+
+          const q = document.getElementById('acc-search').value.trim().toLowerCase();
+          const pf = document.getElementById('acc-platform-filter').value;
+          const tbody = document.getElementById('accounts-tbody');
+          const filtered = state.accounts.filter((a) => {
+            const matchesSearch =
+              !q ||
+              a.username.toLowerCase().includes(q) ||
+              a.email.toLowerCase().includes(q) ||
+              a.city.toLowerCase().includes(q) ||
+              a.projectName.toLowerCase().includes(q);
+            const matchesPlat = pf === 'all' || a.platform === pf;
+            return matchesSearch && matchesPlat;
+          });
+
+          tbody.innerHTML =
+            filtered.length === 0
+              ? '<tr><td colspan="6" class="muted">No matching accounts found.</td></tr>'
+              : filtered
+                  .map(
+                    (a) =>
+                      '<tr>' +
+                      '<td><strong>' + escapeText(a.username) + '</strong><div class="muted">' + escapeText(a.email) + '</div></td>' +
+                      '<td>' + escapeText(a.platform) + '<div class="muted">' + escapeText(a.projectName) + '</div></td>' +
+                      '<td>' + escapeText(a.city + ', ' + a.stateCode) + '</td>' +
+                      '<td class="' + (a.verified ? 'status-ok' : 'status-warn') + '">' + (a.verified ? 'Verified' : 'Pending') + '</td>' +
+                      '<td class="' + (a.status === 'active' ? 'status-ok' : 'status-bad') + '">' + escapeText(a.status) + '</td>' +
+                      '<td><div class="toolbar-row">' +
+                      '<button type="button" class="btn btn-secondary" data-verify="' + escapeText(a.id) + '">' + (a.verified ? 'Unverify' : 'Verify') + '</button>' +
+                      '<button type="button" class="btn btn-secondary" data-toggle-status="' + escapeText(a.id) + '">' + (a.status === 'active' ? 'Suspend' : 'Activate') + '</button>' +
+                      '<button type="button" class="btn btn-danger" data-del-acc="' + escapeText(a.id) + '">Remove</button>' +
+                      '</div></td>' +
+                      '</tr>',
+                  )
+                  .join('');
+
+          const adAccountSel = document.getElementById('ad-account');
+          adAccountSel.innerHTML = state.accounts
+            .map((a) => '<option value="' + escapeText(a.id) + '">' + escapeText(a.username + ' (' + a.email + ')') + '</option>')
+            .join('');
+
+          const adsBody = document.getElementById('ads-tbody');
+          adsBody.innerHTML =
+            state.ads.length === 0
+              ? '<tr><td colspan="5" class="muted">No listings saved yet.</td></tr>'
+              : state.ads
+                  .map(
+                    (ad) =>
+                      '<tr>' +
+                      '<td><strong>' + escapeText(ad.title) + '</strong><div class="muted">' + escapeText(ad.body) + '</div></td>' +
+                      '<td>' + escapeText(ad.category) + '</td>' +
+                      '<td>' + escapeText(ad.city + ', ' + ad.stateCode) + '</td>' +
+                      '<td class="' + (ad.status === 'approved' ? 'status-ok' : ad.status === 'removed' ? 'status-bad' : 'status-warn') + '">' + escapeText(ad.status) + '</td>' +
+                      '<td><div class="toolbar-row">' +
+                      (ad.status !== 'approved' ? '<button type="button" class="btn btn-secondary" data-approve-ad="' + escapeText(ad.id) + '">Approve</button>' : '') +
+                      '<button type="button" class="btn btn-danger" data-del-ad="' + escapeText(ad.id) + '">Delete</button>' +
+                      '</div></td>' +
+                      '</tr>',
+                  )
+                  .join('');
+
+          const emBody = document.getElementById('emails-tbody');
+          emBody.innerHTML =
+            state.emails.length === 0
+              ? '<tr><td colspan="4" class="muted">No emails logged yet.</td></tr>'
+              : state.emails
+                  .map(
+                    (em) =>
+                      '<tr>' +
+                      '<td>' + escapeText(em.to) + '</td>' +
+                      '<td>' + escapeText(em.purpose) + '</td>' +
+                      '<td>' + escapeText(em.subject) + '</td>' +
+                      '<td class="tabular muted">' + escapeText(em.createdAt) + '</td>' +
+                      '</tr>',
+                  )
+                  .join('');
+        }
+
+        document.querySelectorAll('.nav-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.nav-btn').forEach((b) => b.classList.remove('is-active'));
+            btn.classList.add('is-active');
+            const tab = btn.getAttribute('data-tab');
+            document.getElementById('page-title').textContent = btn.textContent;
+            ['accounts', 'ads', 'emails', 'backup'].forEach((id) => {
+              document.getElementById('tab-' + id).classList.toggle('hidden', id !== tab);
+            });
+          });
+        });
+
+        populateStates(document.getElementById('acc-state'), document.getElementById('acc-city'));
+        populateStates(document.getElementById('ad-state'), document.getElementById('ad-city'));
+
+        document.getElementById('acc-search').addEventListener('input', renderAll);
+        document.getElementById('acc-platform-filter').addEventListener('change', renderAll);
+
+        document.getElementById('account-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const email = document.getElementById('acc-email').value.trim().toLowerCase();
+          const username = document.getElementById('acc-username').value.trim();
+          const feedback = document.getElementById('acc-feedback');
+          if (state.accounts.some((a) => a.email === email || a.username.toLowerCase() === username.toLowerCase())) {
+            feedback.textContent = 'Duplicate email or username skipped.';
+            return;
+          }
+          state.accounts.unshift({
+            id: 'acct_' + Date.now(),
+            platform: document.getElementById('acc-platform').value,
+            projectName: document.getElementById('acc-project').value.trim(),
+            username,
+            email,
+            stateCode: document.getElementById('acc-state').value,
+            city: document.getElementById('acc-city').value,
+            verified: false,
+            status: 'active',
+          });
+          feedback.textContent = 'Account added.';
+          e.target.reset();
+          renderAll();
+        });
+
+        document.getElementById('accounts-tbody').addEventListener('click', (e) => {
+          const vBtn = e.target.closest('[data-verify]');
+          const sBtn = e.target.closest('[data-toggle-status]');
+          const dBtn = e.target.closest('[data-del-acc]');
+          if (vBtn) {
+            const acc = state.accounts.find((a) => a.id === vBtn.getAttribute('data-verify'));
+            if (acc) acc.verified = !acc.verified;
+            renderAll();
+          } else if (sBtn) {
+            const acc = state.accounts.find((a) => a.id === sBtn.getAttribute('data-toggle-status'));
+            if (acc) acc.status = acc.status === 'active' ? 'suspended' : 'active';
+            renderAll();
+          } else if (dBtn) {
+            const id = dBtn.getAttribute('data-del-acc');
+            state.accounts = state.accounts.filter((a) => a.id !== id);
+            renderAll();
+          }
+        });
+
+        document.getElementById('ad-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          state.ads.unshift({
+            id: 'ad_' + Date.now(),
+            accountId: document.getElementById('ad-account').value,
+            category: document.getElementById('ad-category').value,
+            stateCode: document.getElementById('ad-state').value,
+            city: document.getElementById('ad-city').value,
+            title: document.getElementById('ad-title').value.trim(),
+            body: document.getElementById('ad-body').value.trim(),
+            status: 'pending_review',
+          });
+          e.target.reset();
+          renderAll();
+        });
+
+        document.getElementById('ads-tbody').addEventListener('click', (e) => {
+          const aBtn = e.target.closest('[data-approve-ad]');
+          const dBtn = e.target.closest('[data-del-ad]');
+          if (aBtn) {
+            const ad = state.ads.find((x) => x.id === aBtn.getAttribute('data-approve-ad'));
+            if (ad) ad.status = 'approved';
+            renderAll();
+          } else if (dBtn) {
+            const id = dBtn.getAttribute('data-del-ad');
+            state.ads = state.ads.filter((x) => x.id !== id);
+            renderAll();
+          }
+        });
+
+        document.getElementById('email-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const to = document.getElementById('em-to').value.trim();
+          const purpose = document.getElementById('em-purpose').value;
+          const subject = document.getElementById('em-subject').value.trim();
+          const body = document.getElementById('em-body').value.trim();
+          state.emails.unshift({
+            to,
+            purpose,
+            subject,
+            createdAt: new Date().toLocaleTimeString(),
+          });
+          document.getElementById('em-feedback').textContent = 'Logged and opening mail client for ' + to;
+          renderAll();
+          const mailtoUrl =
+            'mailto:' + encodeURIComponent(to) + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+          window.location.href = mailtoUrl;
+        });
+
+        document.getElementById('btn-export-json').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'meridian-backup.json';
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+
+        document.getElementById('btn-download-csv').addEventListener('click', () => {
+          const rows = ['username,email,platform,projectName,stateCode,city,verified,status'];
+          state.accounts.forEach((a) => {
+            rows.push([a.username, a.email, a.platform, a.projectName, a.stateCode, a.city, a.verified, a.status].join(','));
+          });
+          const blob = new Blob([rows.join('\n')], { type: 'text/csv' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'accounts.csv';
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+
+        document.getElementById('import-json-input').addEventListener('change', async (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          try {
+            const parsed = JSON.parse(await file.text());
+            if (Array.isArray(parsed.accounts)) state.accounts = parsed.accounts;
+            if (Array.isArray(parsed.ads)) state.ads = parsed.ads;
+            if (Array.isArray(parsed.emails)) state.emails = parsed.emails;
+            renderAll();
+          } catch (err) {
+            console.error(err);
+          }
+        });
+
+        renderAll();
+      })();
+    </script>
+  </body>
+</html>
